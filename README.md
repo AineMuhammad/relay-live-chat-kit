@@ -2,7 +2,6 @@
 
 Relay is a production-ready starter for adding live support chat to any website. Visitors get a tiny, isolated chat bubble that drops into any site with one script tag. Your team gets a real-time inbox with assignment, canned replies and typing indicators, and offline agents get an email. It handles many sites from one dashboard, each with its own key, look and allowed origins. It is built on Next.js, Postgres and Server-Sent Events, with no extra realtime service to run or pay for.
 
-<!-- Screenshots: replace the files in docs/screenshots with your own branding. -->
 ![Agent inbox](docs/screenshots/inbox.png)
 ![Chat widget on a demo storefront](docs/screenshots/widget.png)
 ![Site settings with live preview](docs/screenshots/site-settings.png)
@@ -128,4 +127,4 @@ See [DECISIONS.md](DECISIONS.md) for the reasoning behind the main design choice
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code.
