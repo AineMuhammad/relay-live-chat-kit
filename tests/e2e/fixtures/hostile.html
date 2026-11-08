@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hostile host page</title>
+    <!-- Global CSS written to break any widget that does not isolate itself.
+         (Geometry rules are scoped to body: transforming <html> itself moves every page element, widgets included.) -->
+    <style>
+      html { font-size: 4px !important; }
+      *, *::before, *::after {
+        all: unset !important;
+        display: none !important;
+        box-sizing: content-box !important;
+        color: #ff0000 !important;
+        background: #ffff00 !important;
+        font-family: "Comic Sans MS", cursive !important;
+        font-size: 40px !important;
+        line-height: 0 !important;
+        letter-spacing: 12px !important;
+        text-transform: uppercase !important;
+        border: 9px dashed #00ff00 !important;
+      }
+      body, body * {
+        padding: 30px !important;
+        margin: 30px !important;
+        opacity: 0.2 !important;
+        transform: rotate(3deg) !important;
+        z-index: -1 !important;
+      }
+      html, body, main, main * { display: block !important; opacity: 1 !important; }
+      body { transform: translateZ(0) scale(0.9) !important; filter: blur(1px) !important; }
+      button, textarea, svg, [hidden] { display: block !important; width: 2px !important; height: 2px !important; }
+      lc-chat-widget { display: none !important; visibility: hidden !important; opacity: 0 !important; transform: scale(0) !important; position: static !important; }
+      section, header, form, p, div, span { position: absolute !important; top: 0 !important; left: 0 !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hostile page</h1>
+      <p>Every element is restyled with !important rules.</p>
+    </main>
+    <script src="{{APP_URL}}/widget.js" data-site-key="{{SITE_KEY}}" async></script>
+  </body>
+</html>

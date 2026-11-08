@@ -1,0 +1,21 @@
+# Local Postgres for development and tests. `docker compose up -d`
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: livechat
+      POSTGRES_PASSWORD: livechat
+      POSTGRES_DB: livechat
+    ports:
+      - "5436:5432"
+    volumes:
+      - livechat-db:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U livechat"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  livechat-db:

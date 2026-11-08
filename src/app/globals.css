@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Rebrand the whole dashboard by editing these variables —
+ * every component reads colors through them (Tailwind classes like bg-brand, text-muted).
+ */
+:root {
+  --canvas: #f6f4ee;
+  --surface: #ffffff;
+  --subtle: #efece4;
+  --line: #e2ddd1;
+  --line-strong: #cfc8b8;
+  --ink: #14201b;
+  --ink-soft: #34423b;
+  --muted: #5b6660;
+  --brand: #1f5e4b;
+  --brand-strong: #164536;
+  --brand-soft: #e3eee8;
+  --on-brand: #ffffff;
+  --accent: #e9a23b;
+  --accent-soft: #fbefd9;
+  --on-accent: #3b2604;
+  --sidebar: #10251f;
+  --sidebar-hover: #1a362d;
+  --sidebar-ink: #b9cbc2;
+  --sidebar-active: #f4f1e8;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --success: #2f7d4f;
+  --ring: color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgb(20 32 27 / 0.04), 0 1px 1px rgb(20 32 27 / 0.03);
+  --shadow-pop: 0 18px 40px -16px rgb(20 32 27 / 0.28), 0 4px 12px rgb(20 32 27 / 0.08);
+}
+
+/* Base styles live in a layer so Tailwind utilities can override them. */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: none; }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
